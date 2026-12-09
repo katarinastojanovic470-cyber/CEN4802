@@ -1,8 +1,8 @@
-CEN4802 - Assignment 5: Implementing Application Containerization
+CEN4802 - Final Project Task Tracker
 
 Author: Katarina Stojanovic
 
 
 Description
 
-For this assignment, the Task Tracker application was containerized using Docker. The existing Maven build process was used to compile, test, and package the application before creating and running a Docker container. A source-code change was also made to include a complete button and an archived task list. The updated application was rebuilt and verified inside a new container.
+For this final project, the TaskTracker application was built, tested, and packaged with Maven through Jenkins before being containerized with Docker. An automated performance check was added in Jenkins to check response times against a set limit and prevent the image from being published to Docker Hub if the check failed. The published image was deployed to Kubernetes using Terraform, and the application was verified in a web browser. Application logs, Docker Stats, and Java Flight Recorder were used to observe task activity, container resource usage, and JVM behavior.
