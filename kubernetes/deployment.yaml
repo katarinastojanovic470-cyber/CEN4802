@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tasktracker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tasktracker
+  template:
+    metadata:
+      labels:
+        app: tasktracker
+    spec:
+      containers:
+        - name: tasktracker
+          image: kittykatty/tasktracker:midterm
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080

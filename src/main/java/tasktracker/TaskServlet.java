@@ -11,16 +11,27 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 @WebServlet("/TaskServlet")
 public class TaskServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
+    
+    private static final Logger logger =
+            Logger.getLogger(TaskServlet.class.getName());
 
     private static final List<String> tasks = new ArrayList<>();
     private static final List<String> archivedTasks = new ArrayList<>();
 
     @Override
     public void init() throws ServletException {
+    	
+    	logger.setLevel(Level.INFO);
+    	logger.setUseParentHandlers(true);
+        logger.info("TaskTracker servlet initialized");
+        
         tasks.add("Complete programming assignment - High");
         tasks.add("Study for upcoming exam - Medium");
         tasks.add("Review project requirements - Low");
@@ -121,7 +132,7 @@ public class TaskServlet extends HttpServlet {
             throws ServletException, IOException {
 
         String action = request.getParameter("action");
-        
+
         if ("add".equals(action)) {
             String task = request.getParameter("task");
             String priority = request.getParameter("priority");
@@ -130,20 +141,37 @@ public class TaskServlet extends HttpServlet {
                     && priority != null && !priority.trim().isEmpty()) {
 
                 tasks.add(task.trim() + " - " + priority);
+                logger.info("Task added: " + task.trim() + ", Priority: " + priority);
+
+            } else {
+                if (task == null || task.trim().isEmpty()) {
+                    logger.warning("Task could not be added because the task name was empty. Task: " + task + ", Priority: " + priority);
+                }
+
+                if (priority == null || priority.trim().isEmpty()) {
+                    logger.warning("Task could not be added because the priority was empty. Task: " + task + ", Priority: " + priority);
+                }
             }
+            
         } else if ("complete".equals(action)) {
 
             String taskIndex = request.getParameter("taskIndex");
 
             if (taskIndex != null) {
                 int index = Integer.parseInt(taskIndex);
-                
+
                 if (index >= 0 && index < tasks.size()) {
                     String completedTask = tasks.remove(index);
                     archivedTasks.add(completedTask);
+
+                    logger.info("Task completed and archived: " + completedTask);
+
+                } else {
+                    logger.severe("Failed to archive task: invalid task index " + index);
                 }
             }
         }
+
         response.sendRedirect("TaskServlet");
     }
 }
